@@ -23,7 +23,7 @@ export const NowPlaying = () => {
 
   if (loading) {
     return (
-      <div className="p-lg border border-surface-hover rounded-lg bg-white animate-pulse">
+      <div className="p-lg border border-line rounded-lg bg-surface animate-pulse">
         <div className="h-4 bg-surface-hover rounded w-24 mb-2"></div>
         <div className="h-3 bg-surface-hover rounded w-32"></div>
       </div>
@@ -43,7 +43,7 @@ export const NowPlaying = () => {
       href={track.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex gap-lg p-lg border border-surface-hover rounded-lg hover:border-primary transition-all duration-normal bg-white hover:bg-surface-hover"
+      className="flex gap-lg p-lg border border-line rounded-lg hover:border-blue-600 transition-all duration-normal bg-surface hover:bg-surface-hover"
     >
       {imageUrl && (
         <img

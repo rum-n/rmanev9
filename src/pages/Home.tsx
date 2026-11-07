@@ -156,7 +156,7 @@ export const Home = () => {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block p-lg border border-surface-hover rounded-lg hover:border-primary transition-all duration-normal bg-white hover:bg-surface-hover"
+                className="block p-lg border border-line rounded-lg hover:border-blue-600 transition-all duration-normal bg-surface hover:bg-surface-hover"
               >
                 <h3 className="text-lg font-bold text-primary mb-sm">
                   {project.title}
@@ -184,7 +184,7 @@ export const Home = () => {
               <a
                 key={post.id}
                 href={`/writing/${post.slug}`}
-                className="block p-lg border border-surface-hover rounded-lg hover:border-primary transition-all duration-normal bg-white hover:bg-surface-hover"
+                className="block p-lg border border-line rounded-lg hover:border-blue-600 transition-all duration-normal bg-surface hover:bg-surface-hover"
               >
                 <h3 className="text-lg font-bold text-primary mb-sm">
                   {post.title}
@@ -217,7 +217,7 @@ export const Home = () => {
           </div>
         </aside>
 
-        <aside className="md:hidden fixed bottom-0 left-0 right-0 flex flex-row gap-md items-center justify-center py-lg px-md z-40 border-t border-surface-hover">
+        <aside className="md:hidden fixed bottom-0 left-0 right-0 flex flex-row gap-md items-center justify-center py-lg px-md z-40 border-t border-line">
           <div className="flex gap-lg items-center justify-center">
             {socialLinks.map((link, index) => (
               <a

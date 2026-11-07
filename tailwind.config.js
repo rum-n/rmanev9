@@ -20,36 +20,31 @@ export default {
         "monospace",
       ],
     },
+    // Single source of truth. `backgroundColor`/`textColor` are deliberately
+    // NOT overridden separately - when they were, keys missing from them (blue,
+    // white) silently produced no CSS at all.
     colors: {
+      // Accent: azure rather than indigo, so it sits in the same hue family as
+      // the page background (~193deg) instead of fighting it.
       blue: {
-        600: "#2563eb",
-        700: "#1d4ed8",
-        800: "#1e40af",
-      },
-      slate: {
-        900: "#0f172a",
+        600: "#0369a1",
+        700: "#075985",
+        800: "#0c4a6e",
       },
       white: "#ffffff",
+      page: "#bbdce5",
       primary: "#0f1724",
-      secondary: "#475569",
-      tertiary: "#64748b",
-      surface: "#ffffff",
-      "surface-hover": "#eef2ff",
-    },
-    backgroundColor: {
-      primary: "#f7fafc",
-      secondary: "#f1f5f9",
-      surface: "#ffffff",
-      "surface-hover": "#eef2ff",
-    },
-    textColor: {
-      primary: "#0f1724",
-      secondary: "#475569",
-      tertiary: "#64748b",
-      white: "#ffffff",
+      secondary: "#334155",
+      tertiary: "#4a5a6e",
+      // Cards read as a lighter tone of the page, not stark white cutouts.
+      surface: "#f7fbfc",
+      "surface-hover": "#e4eff3",
+      // Dedicated border tone: darker than the page, so edges actually show.
+      line: "#8ab5c4",
     },
     spacing: {
       0: "0",
+      // Semantic scale - use these for layout, padding and gaps.
       xs: "0.25rem",
       sm: "0.5rem",
       md: "1rem",
@@ -57,9 +52,20 @@ export default {
       xl: "2rem",
       "2xl": "3rem",
       "3xl": "4rem",
-      0.5: "0.5px",
+      "4xl": "5rem",
+      "5xl": "6rem",
+      "6xl": "8rem",
+      // Numeric steps, kept for fine adjustments (hover lifts, hairlines).
+      px: "1px",
+      0.5: "0.125rem",
+      1: "0.25rem",
+      1.5: "0.375rem",
+      2: "0.5rem",
+      2.5: "0.625rem",
+      4: "1rem",
     },
     borderRadius: {
+      DEFAULT: "0.25rem",
       sm: "0.25rem",
       md: "0.375rem",
       lg: "0.5rem",

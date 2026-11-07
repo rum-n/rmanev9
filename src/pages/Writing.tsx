@@ -57,16 +57,18 @@ export const Writing = () => {
 
   return (
     <Layout>
-      <div className="w-full max-w-2xl overflow-x-hidden md:max-w-full sm:max-w-full">
+      <div className="w-full max-w-5xl overflow-x-hidden pt-xl pb-3xl md:pt-2xl">
         <a
           href="/"
-          className="inline-flex items-center text-primary hover:text-blue-600 transition-colors duration-normal mb-2xl text-sm font-medium"
+          className="inline-flex items-center text-primary hover:text-blue-600 transition-colors duration-normal mb-xl text-sm font-medium"
         >
           ← Back to home
         </a>
 
-        <section className="mt-6xl">
-          <div className="mb-xl">
+        <section>
+          <h1 className="text-primary text-2xl m-0 mb-lg">Writing</h1>
+
+          <div className="mb-md">
             <input
               type="text"
               placeholder="Search for a topic..."
@@ -75,11 +77,11 @@ export const Writing = () => {
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full max-w-full px-lg py-md border border-surface-hover rounded-md bg-surface text-primary text-base transition-all duration-normal placeholder:text-tertiary focus:outline-none focus:border-blue-600 focus:bg-surface-hover box-border md:px-md md:py-sm sm:px-sm"
+              className="w-full px-md py-sm border border-line rounded-md bg-surface text-primary text-base transition-all duration-normal placeholder:text-tertiary focus:outline-none focus:border-blue-600 focus:bg-surface-hover box-border md:px-lg md:py-md"
             />
           </div>
 
-          <div className="my-xl flex flex-wrap gap-sm w-full max-w-full overflow-x-hidden md:w-full md:max-w-full sm:w-full sm:max-w-full">
+          <div className="mb-xl flex flex-wrap gap-sm">
             {allTags.map((tag) => (
               <button
                 key={tag}
@@ -87,7 +89,7 @@ export const Writing = () => {
                 className={`px-md py-sm rounded-md text-sm font-medium transition-all duration-normal ${
                   selectedTags.includes(tag)
                     ? "border border-blue-600 bg-blue-600 text-white"
-                    : "border border-surface-hover bg-surface text-secondary hover:bg-surface-hover hover:-translate-y-0.5"
+                    : "border border-line bg-surface text-secondary hover:bg-surface-hover hover:-translate-y-0.5"
                 }`}
               >
                 {tag}
@@ -95,13 +97,13 @@ export const Writing = () => {
             ))}
           </div>
 
-          <div className="grid gap-lg grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-lg grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {paginatedPosts.length > 0 ? (
               paginatedPosts.map((post) => (
                 <div
                   key={post.id}
                   onClick={() => handlePostClick(post.slug)}
-                  className="bg-surface border border-surface-hover rounded-md px-lg py-lg cursor-pointer transition-all duration-normal hover:bg-surface-hover hover:-translate-y-0.5 h-full flex flex-col"
+                  className="bg-surface border border-line rounded-md p-lg cursor-pointer shadow-sm transition-all duration-normal hover:border-blue-600 hover:-translate-y-0.5 hover:shadow-md h-full flex flex-col"
                 >
                   <div className="flex items-center gap-md mb-md flex-wrap">
                     <span className="text-xs text-tertiary font-medium">
@@ -115,41 +117,41 @@ export const Writing = () => {
                       {post.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="bg-surface-hover text-secondary px-xs py-xs rounded text-0.75rem font-medium"
+                          className="bg-surface-hover text-secondary px-sm py-xs rounded-sm text-xs font-medium"
                         >
                           {tag}
                         </span>
                       ))}
                       {post.tags.length > 2 && (
-                        <span className="bg-surface-hover text-secondary px-xs py-xs rounded text-0.75rem font-medium">
+                        <span className="bg-surface-hover text-secondary px-sm py-xs rounded-sm text-xs font-medium">
                           +{post.tags.length - 2}
                         </span>
                       )}
                     </div>
                   </div>
-                  <h2 className="text-lg m-0 mb-sm text-primary font-semibold leading-normal flex-grow">
+                  <h2 className="text-lg m-0 mb-sm text-primary font-semibold leading-normal">
                     {post.title}
                   </h2>
-                  <p className="m-0 text-secondary leading-normal text-sm">
+                  <p className="m-0 text-secondary leading-normal text-sm flex-grow">
                     {post.excerpt}
                   </p>
                 </div>
               ))
             ) : (
-              <div className="text-center py-6xl text-tertiary text-lg col-span-full">
+              <div className="text-center py-3xl text-tertiary text-lg col-span-full">
                 No posts found matching your criteria.
               </div>
             )}
           </div>
 
           {totalPages > 1 && (
-            <div className="flex justify-center items-center gap-md mt-6xl">
+            <div className="flex justify-center items-center gap-md mt-2xl">
               <button
                 onClick={() =>
                   setCurrentPage((prev: number) => Math.max(1, prev - 1))
                 }
                 disabled={currentPage === 1}
-                className={`px-md py-sm rounded-md font-medium transition-all duration-normal ${
+                className={`px-md py-sm rounded-md text-sm font-medium transition-all duration-normal ${
                   currentPage === 1
                     ? "bg-surface text-tertiary opacity-50 cursor-not-allowed"
                     : "bg-blue-600 text-white hover:bg-blue-700 hover:-translate-y-0.5"
@@ -167,7 +169,7 @@ export const Writing = () => {
                   )
                 }
                 disabled={currentPage === totalPages}
-                className={`px-md py-sm rounded-md font-medium transition-all duration-normal ${
+                className={`px-md py-sm rounded-md text-sm font-medium transition-all duration-normal ${
                   currentPage === totalPages
                     ? "bg-surface text-tertiary opacity-50 cursor-not-allowed"
                     : "bg-blue-600 text-white hover:bg-blue-700 hover:-translate-y-0.5"

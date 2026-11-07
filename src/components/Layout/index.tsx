@@ -6,8 +6,6 @@ type LayoutProps = {
 
 export const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="w-full max-w-6xl relative md:max-w-full sm:max-w-full mx-auto px-6xl md:px-xl sm:px-md">
-      {children}
-    </div>
+    <div className="relative mx-auto w-full px-md md:px-xl">{children}</div>
   );
 };

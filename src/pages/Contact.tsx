@@ -10,8 +10,8 @@ export const Contact = () => {
     return (
       <Layout>
         <div className="w-full max-w-2xl overflow-x-hidden md:max-w-full sm:max-w-full">
-          <section className="mt-6xl">
-            <div className="mb-6xl">
+          <section>
+            <div className="mb-2xl">
               <h1 className="text-primary text-2xl md:text-xl font-bold leading-tight m-0 mb-md tracking-tight">
                 Thanks for reaching out!
               </h1>
@@ -42,8 +42,8 @@ export const Contact = () => {
   return (
     <Layout>
       <div className="w-full max-w-2xl overflow-x-hidden md:max-w-full sm:max-w-full">
-        <section className="mt-6xl">
-          <div className="mb-6xl">
+        <section>
+          <div className="mb-2xl">
             <h1 className="text-primary text-2xl md:text-xl font-bold leading-tight m-0 mb-md tracking-tight">
               Get in Touch
             </h1>
@@ -55,7 +55,7 @@ export const Contact = () => {
 
           <form
             onSubmit={handleSubmit}
-            className="bg-surface border border-surface-hover rounded-2xl px-6xl py-6xl backdrop-blur-sm max-w-md w-full overflow-x-hidden md:max-w-full md:w-full md:px-xl md:py-xl sm:max-w-full sm:w-full sm:px-lg sm:py-lg"
+            className="bg-surface border border-line rounded-2xl px-xl py-xl backdrop-blur-sm max-w-md w-full overflow-x-hidden md:max-w-full md:w-full md:px-xl md:py-xl sm:max-w-full sm:w-full sm:px-lg sm:py-lg"
           >
             <div className="mb-lg">
               <label
@@ -70,7 +70,7 @@ export const Contact = () => {
                 type="email"
                 name="email"
                 required
-                className="w-full px-lg py-md border border-surface-hover rounded-lg bg-secondary text-primary text-base transition-all duration-normal placeholder:text-tertiary focus:outline-none focus:border-blue-600 focus:shadow-lg focus:bg-slate-800"
+                className="w-full px-lg py-md border border-line rounded-lg bg-surface-hover text-primary text-base transition-all duration-normal placeholder:text-tertiary focus:outline-none focus:border-blue-600 focus:shadow-lg focus:bg-slate-800"
               />
               <ValidationError
                 prefix="Email"
@@ -93,7 +93,7 @@ export const Contact = () => {
                 value={value}
                 onChange={handleChange}
                 required
-                className="w-full px-lg py-md border border-surface-hover rounded-lg bg-secondary text-primary text-base font-inherit resize-vertical min-h-30 transition-all duration-normal placeholder:text-tertiary focus:outline-none focus:border-blue-600 focus:shadow-lg focus:bg-slate-800"
+                className="w-full px-lg py-md border border-line rounded-lg bg-surface-hover text-primary text-base font-inherit resize-vertical min-h-30 transition-all duration-normal placeholder:text-tertiary focus:outline-none focus:border-blue-600 focus:shadow-lg focus:bg-slate-800"
               />
               <ValidationError
                 prefix="Message"
@@ -115,7 +115,7 @@ export const Contact = () => {
             </button>
           </form>
 
-          <div className="mt-6xl px-xl py-xl bg-surface border border-surface-hover rounded-2xl backdrop-blur-sm">
+          <div className="mt-2xl px-xl py-xl bg-surface border border-line rounded-2xl backdrop-blur-sm">
             <h3 className="text-primary text-xl font-semibold m-0 mb-md">
               Other Ways to Connect
             </h3>
