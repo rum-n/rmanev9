@@ -147,9 +147,9 @@ export const Home = () => {
           </Section>
         )}
 
-        <Section title="Music">
+        <div className="w-full mt-xl md:mt-2xl">
           <NowPlaying />
-        </Section>
+        </div>
       </div>
 
       <div className="w-full relative mt-2xl md:mt-3xl">

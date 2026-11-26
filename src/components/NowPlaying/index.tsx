@@ -7,7 +7,6 @@ export const NowPlaying = () => {
 
   useEffect(() => {
     const loadTrack = async () => {
-      setLoading(true);
       const lastFmTrack = await fetchLastFmTrack();
       setTrack(lastFmTrack);
       setLoading(false);
@@ -23,9 +22,12 @@ export const NowPlaying = () => {
 
   if (loading) {
     return (
-      <div className="p-lg border border-line rounded-lg bg-surface animate-pulse">
-        <div className="h-4 bg-surface-hover rounded w-24 mb-2"></div>
-        <div className="h-3 bg-surface-hover rounded w-32"></div>
+      <div className="inline-flex items-center gap-sm p-sm pr-md bg-surface border-2 border-ink rounded-lg shadow-card-sm animate-pulse">
+        <div className="w-[40px] h-[40px] bg-surface-hover rounded-sm" />
+        <div>
+          <div className="h-[8px] w-[64px] bg-surface-hover rounded-sm mb-xs" />
+          <div className="h-[12px] w-[128px] bg-surface-hover rounded-sm" />
+        </div>
       </div>
     );
   }
@@ -43,44 +45,43 @@ export const NowPlaying = () => {
       href={track.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex gap-lg p-lg border border-line rounded-lg hover:border-blue-600 transition-all duration-normal bg-surface hover:bg-surface-hover"
+      className="inline-flex items-center gap-sm max-w-full p-sm pr-md bg-surface border-2 border-ink rounded-lg shadow-card-sm no-underline transition-all duration-normal hover:bg-surface-hover hover:-translate-y-0.5 hover:shadow-card"
     >
       {imageUrl && (
         <img
           src={imageUrl}
-          alt={track.name}
-          className="w-16 h-16 rounded object-cover flex-shrink-0"
+          alt=""
+          className="w-[40px] h-[40px] rounded-sm object-cover flex-shrink-0"
         />
       )}
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-sm mb-sm">
-          <p className="text-xs font-medium text-tertiary">
-            {isNowPlaying ? "Now Playing" : "Last Played"}
-          </p>
+
+      <div className="min-w-0">
+        <div className="flex items-center gap-xs">
+          <span className="text-[0.625rem] font-bold uppercase tracking-wider text-tertiary">
+            {isNowPlaying ? "Now playing" : "Last played"}
+          </span>
           {isNowPlaying && (
-            <div className="flex gap-0.5">
-              <div
-                className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"
+            <span className="flex gap-0.5" aria-hidden="true">
+              <span
+                className="w-[4px] h-[4px] bg-primary rounded-full animate-pulse"
                 style={{ animationDelay: "0s" }}
               />
-              <div
-                className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"
+              <span
+                className="w-[4px] h-[4px] bg-primary rounded-full animate-pulse"
                 style={{ animationDelay: "0.2s" }}
               />
-              <div
-                className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"
+              <span
+                className="w-[4px] h-[4px] bg-primary rounded-full animate-pulse"
                 style={{ animationDelay: "0.4s" }}
               />
-            </div>
+            </span>
           )}
         </div>
-        <h3 className="text-sm font-bold text-primary truncate">
-          {track.name}
-        </h3>
-        <p className="text-xs text-secondary truncate">{track.artist.name}</p>
-        {track.album.name && (
-          <p className="text-xs text-tertiary truncate">{track.album.name}</p>
-        )}
+
+        <p className="m-0 text-sm text-primary leading-normal truncate">
+          <span className="font-bold">{track.name}</span>
+          <span className="text-secondary"> — {track.artist.name}</span>
+        </p>
       </div>
     </a>
   );

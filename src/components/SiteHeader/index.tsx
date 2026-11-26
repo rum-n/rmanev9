@@ -4,6 +4,7 @@ const NAV_ITEMS = [
   { label: "Writing", href: "/writing" },
   { label: "Projects", href: "/projects" },
   { label: "Speaking", href: "/speaking" },
+  { label: "System Design", href: "/system-design" },
 ];
 
 type SiteHeaderProps = {

@@ -26,7 +26,8 @@ export const projects: Project[] = [
     featured: true,
     url: "https://tefterche.netlify.app",
     appStoreUrl: "https://apps.apple.com/app/id6829708662",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=bg.tefterche.app",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=bg.tefterche.app",
   },
   {
     title: "Nordkins",
@@ -45,7 +46,6 @@ export const projects: Project[] = [
     description:
       "A platform that helps developers secure and manage their software dependencies.",
     tags: ["personal"],
-    url: "https://dephound.com",
   },
   {
     title: "Remote Job Matching",
@@ -64,7 +64,6 @@ export const projects: Project[] = [
     description:
       "A platform that allows users to chat with their documents using AI.",
     tags: ["personal"],
-    url: "https://dokument.chat",
   },
   {
     title: "Daily Observable",
@@ -90,7 +89,6 @@ export const projects: Project[] = [
     tech: "React, Next.js, Prisma, Supabase",
     description: "A social media platform for indoor bouldering.",
     tags: ["personal"],
-    url: "https://bouldermonday.com/",
   },
   {
     title: "Web3 Gigs",
