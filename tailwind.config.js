@@ -36,11 +36,22 @@ export default {
       primary: "#0f1724",
       secondary: "#334155",
       tertiary: "#4a5a6e",
-      // Cards read as a lighter tone of the page, not stark white cutouts.
-      surface: "#f7fbfc",
+      // Cards are white paper on the blue page. A near-white tint (#f7fbfc) read
+      // as grey against #bbdce5 - only 1.39:1 - so it never looked deliberate.
+      surface: "#ffffff",
       "surface-hover": "#e4eff3",
-      // Dedicated border tone: darker than the page, so edges actually show.
-      line: "#8ab5c4",
+      // Two light colours cannot carry luminance contrast (white vs the page is
+      // 1.45:1 at best), so the card EDGE is what makes it visible. The old
+      // #8ab5c4 managed 1.53:1 against the page and disappeared; this is 4.01:1
+      // against the page and 5.81:1 against a white card.
+      line: "#3d6b80",
+      // Toy palette, carried over from the Devjob Flashcards project. Used for
+      // the physical-card look on that page: hard borders in `ink`, bright
+      // gradient faces. The project already shared the base colors above.
+      ink: "#0f1724",
+      sun: { DEFAULT: "#ffd93d", deep: "#f39c12" },
+      coral: { DEFAULT: "#ff6b6b", deep: "#ee5a24" },
+      teal: { DEFAULT: "#4ecdc4", deep: "#44a08d" },
     },
     spacing: {
       0: "0",
@@ -78,6 +89,12 @@ export default {
       md: "0 4px 12px rgba(12, 13, 14, 0.06)",
       lg: "0 8px 30px rgba(12, 13, 14, 0.08)",
       xl: "0 20px 40px rgba(12, 13, 14, 0.08)",
+      // Offset with no blur - the flashcards' "physical object" shadow.
+      "card-sm": "2px 2px 0 #0f1724",
+      card: "4px 4px 0 #0f1724",
+      "card-lg": "6px 6px 0 #0f1724",
+      "card-xl": "8px 8px 0 #0f1724",
+      "card-2xl": "10px 10px 0 #0f1724",
     },
     transitionDuration: {
       fast: "150ms",

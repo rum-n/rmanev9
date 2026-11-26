@@ -1,5 +1,43 @@
-export const projects = [
+export type Project = {
+  title: string;
+  year: string;
+  tech: string;
+  description: string;
+  /** "personal" / "client", plus a form tag like "app" where it applies. */
+  tags: string[];
+  /** Shown in the Projects section on the homepage. */
+  featured?: boolean;
+  /** An internal route, for projects that live on this site. Wins over `url`. */
+  path?: string;
+  url?: string;
+  appStoreUrl?: string;
+  playStoreUrl?: string;
+};
+
+export const projects: Project[] = [
   // Personal Projects
+  {
+    title: "Tefterche",
+    year: "2026",
+    tech: "React Native, Expo, TypeScript, Vitest",
+    description:
+      "A Bulgarian name-day app built around sending the greeting, not just looking it up - Orthodox calendar, name-day reminders and shareable cards, with a home screen widget.",
+    tags: ["personal", "app"],
+    featured: true,
+    url: "https://tefterche.netlify.app",
+    appStoreUrl: "https://apps.apple.com/app/id6829708662",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=bg.tefterche.app",
+  },
+  {
+    title: "Nordkins",
+    year: "2026",
+    tech: "React, Vite, TypeScript, Three.js",
+    description:
+      "A bilingual studio site for a practice building digital platforms for German associations, unions and chambers.",
+    tags: ["personal"],
+    featured: true,
+    url: "https://nordkins.com",
+  },
   {
     title: "DepHound",
     year: "2025",
@@ -16,6 +54,7 @@ export const projects = [
     description:
       "A platform that matches job seekers with remote job opportunities using AI to analyze resumes and job descriptions.",
     tags: ["personal"],
+    featured: true,
     url: "https://remotejobmatching.com",
   },
   {
@@ -39,11 +78,11 @@ export const projects = [
   {
     title: "Devjob Flashcards",
     year: "2025",
-    tech: "React, Next.js, Vercel AI SDK",
+    tech: "React, Next.js, Postgres, Groq, Stripe",
     description:
-      "A flashcard app to help developers prepare for technical interviews with AI feedback.",
+      "A flashcard app to help developers prepare for technical interviews, with spoken answers graded by an LLM. The question deck now lives on this site.",
     tags: ["personal"],
-    url: "https://devjobflashcards.com",
+    path: "/projects/devjob-flashcards",
   },
   {
     title: "Boulder Monday",

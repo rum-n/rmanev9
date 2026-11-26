@@ -1,4 +1,5 @@
 import { Layout } from "../components/Layout";
+import { PageHeading } from "../components/PageHeading";
 import { blogPosts } from "../data/blogPosts";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
@@ -57,16 +58,11 @@ export const Writing = () => {
 
   return (
     <Layout>
-      <div className="w-full max-w-5xl overflow-x-hidden pt-xl pb-3xl md:pt-2xl">
-        <a
-          href="/"
-          className="inline-flex items-center text-primary hover:text-blue-600 transition-colors duration-normal mb-xl text-sm font-medium"
-        >
-          ← Back to home
-        </a>
-
+      <div className="w-full max-w-5xl overflow-x-hidden pb-3xl">
         <section>
-          <h1 className="text-primary text-2xl m-0 mb-lg">Writing</h1>
+          <PageHeading title="Writing">
+            Notes I write down mainly for my future self.
+          </PageHeading>
 
           <div className="mb-md">
             <input
@@ -103,7 +99,7 @@ export const Writing = () => {
                 <div
                   key={post.id}
                   onClick={() => handlePostClick(post.slug)}
-                  className="bg-surface border border-line rounded-md p-lg cursor-pointer shadow-sm transition-all duration-normal hover:border-blue-600 hover:-translate-y-0.5 hover:shadow-md h-full flex flex-col"
+                  className="bg-surface border-2 border-ink rounded-lg p-lg cursor-pointer shadow-card-sm transition-all duration-normal hover:bg-surface-hover hover:-translate-y-0.5 hover:shadow-card h-full flex flex-col"
                 >
                   <div className="flex items-center gap-md mb-md flex-wrap">
                     <span className="text-xs text-tertiary font-medium">

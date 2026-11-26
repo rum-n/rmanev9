@@ -1,20 +1,40 @@
 import AsciiLineAnimation from "../components/AsciiLineAnimation";
-import CircleAnimation from "../components/CircleAnimation";
 import { Layout } from "../components/Layout";
+import { SiteHeader } from "../components/SiteHeader";
+import { Section } from "../components/Section";
+import { Card, CardGrid } from "../components/Card";
+import { NowPlaying } from "../components/NowPlaying";
 import { blogPosts } from "../data/blogPosts";
 import { projects } from "../data/projects";
-import { NowPlaying } from "../components/NowPlaying";
+import { talks } from "../data/talks";
+
+const ASCII_LINE_COUNT = 28;
+
+const socialLinks = [
+  { name: "GitHub", url: "https://github.com/rum-n" },
+  { name: "X (Twitter)", url: "https://x.com/room_n" },
+  { name: "Medium", url: "https://room-n.medium.com/" },
+  { name: "Bluesky", url: "https://bsky.app/profile/room-n.bsky.social" },
+];
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
 export const Home = () => {
-  const socialLinks = [
-    { name: "GitHub", url: "https://github.com/rum-n" },
-    { name: "X (Twitter)", url: "https://x.com/room_n" },
-    { name: "Medium", url: "https://room-n.medium.com/" },
-    { name: "Bluesky", url: "https://bsky.app/profile/room-n.bsky.social" },
-  ];
+  const latestPosts = blogPosts.slice(0, 3);
+  const featuredProjects = projects
+    .filter((project) => project.featured)
+    .slice(0, 3);
+  const latestTalks = [...talks]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
 
   return (
-    <Layout>
+    <Layout showHeader={false}>
       <h1
         className="text-md md:text-7xl font-bold m-0 mb-xl font-sans tracking-tighter font-inter"
         style={{ lineHeight: "0.7" }}
@@ -33,209 +53,106 @@ export const Home = () => {
           the struggle
         </span>
       </h1>
+
       <div className="gap-[0.5rem] hidden md:flex">
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
-        <AsciiLineAnimation />
+        {Array.from({ length: ASCII_LINE_COUNT }, (_, i) => (
+          <AsciiLineAnimation key={i} />
+        ))}
       </div>
+
+      <SiteHeader floating />
+
       <img
         src="/assets/comp.png"
         alt="Illustration"
         className="absolute hidden md:block flex-shrink-0 md:w-16 sm:w-12"
         style={{ width: "450px", right: "200px", top: "100px" }}
       />
+
       <div className="w-full max-w-full overflow-x-hidden">
-        <div className="w-full md:w-1/2 mt-lg md:mt-xl md:w-1/2 sm:w-full">
+        <div className="w-full md:w-1/2 mt-lg md:mt-xl">
           <p className="text-md leading-normal text-secondary mb-md">
-            No matter how much you run from it, it'll eventually catch on.
-            You're best bet is to learn to enjoy it.
+            Since you're already here - nice to meet you! I'm Rumen, I'm a
+            software engineer and this is my personal website. I think everyone
+            should have one, even if you don't think you have anything to
+            showcase. Consider it an act of rebelion. It's how we counter the
+            monopoly on our attention.
           </p>
-          <p className="text-md leading-normal text-secondary mb-md">
-            While you're here - nice to meet you! I'm Rumen, I'm a software
-            engineer and this is my personal website. I think everyone should
-            have one, even if you don't think you have anything to showcase.
-            It's how we counter the monopoly on our attention.
-          </p>
-          <p className="text-md leading-normal text-secondary mb-md">
+          <p className="text-md leading-normal text-secondary mb-lg">
             You're welcome to stay and look around. If you see something you
             like, feel free to reach out.
           </p>
-        </div>
 
-        <div className="w-full md:w-2/3 mt-xl md:mt-2xl">
-          <h2
-            className="text-2xl md:text-3xl font-bold text-primary mb-md"
-            style={{
-              fontFamily: '"Bebas Neue", sans-serif',
-            }}
-          >
-            Where to next?
-          </h2>
-          <div className="flex flex-col md:flex-row gap-md md:gap-md mb-md">
-            <CircleAnimation />
-            <a
-              className="text-lg md:text-xl hover:underline"
-              href="/writing"
-              style={{
-                fontFamily: '"Playfair Display", serif',
-                fontWeight: "900",
-                color: "#000000",
-              }}
-            >
-              Writing
-            </a>
-            <p className="text-xs md:text-sm text-secondary font-medium md:self-end">
-              - sometimes I get the urge to write some stuff down, mainly for my
-              future self.
-            </p>
-          </div>
-          <div className="flex flex-col md:flex-row gap-md md:gap-md">
-            <CircleAnimation />
-            <a
-              className="text-lg md:text-xl hover:underline"
-              href="/projects"
-              style={{
-                fontFamily: '"Playfair Display", serif',
-                fontWeight: "900",
-                color: "#000000",
-              }}
-            >
-              Projects
-            </a>
-            <p className="text-xs md:text-sm text-secondary font-medium md:self-end">
-              - in the past 10 years I've worked on quite a few projects, mostly
-              as a way for me to learn, sometimes as a way for me to earn.
-            </p>
-          </div>
-        </div>
-        <div className="w-full md:w-1/2 mt-lg md:mt-2xl">
-          <h3 className="text-sm font-bold text-primary mb-md uppercase tracking-wider">
-            Music
-          </h3>
-          <NowPlaying />
-        </div>
-
-        <div className="w-full md:w-3/4 mt-lg md:mt-2xl">
-          <h2
-            className="text-2xl md:text-3xl font-bold text-primary mb-md"
-            style={{
-              fontFamily: '"Bebas Neue", sans-serif',
-            }}
-          >
-            Latest Projects
-          </h2>
-          <div className="grid gap-md md:gap-lg grid-cols-1 md:grid-cols-3">
-            {projects.slice(0, 3).map((project, index) => (
+          <div className="flex flex-wrap items-center gap-x-lg gap-y-sm">
+            {socialLinks.map((link) => (
               <a
-                key={index}
-                href={project.url}
+                key={link.name}
+                href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block p-lg border border-line rounded-lg hover:border-blue-600 transition-all duration-normal bg-surface hover:bg-surface-hover"
+                className="no-underline text-sm font-medium text-secondary transition-colors duration-normal hover:text-primary hover:underline"
               >
-                <h3 className="text-lg font-bold text-primary mb-sm">
-                  {project.title}
-                </h3>
-                <p className="text-xs text-secondary mb-md">{project.tech}</p>
-                <p className="text-sm text-secondary leading-normal">
-                  {project.description}
-                </p>
+                {link.name}
               </a>
             ))}
           </div>
         </div>
 
-        <div className="w-full md:w-3/4 mt-lg md:mt-2xl">
-          <h2
-            className="text-2xl md:text-3xl font-bold text-primary mb-md"
-            style={{
-              fontFamily: '"Bebas Neue", sans-serif',
-            }}
-          >
-            Featured Articles
-          </h2>
-          <div className="grid gap-md md:gap-lg grid-cols-1 md:grid-cols-3">
-            {blogPosts.slice(0, 3).map((post) => (
-              <a
+        <Section title="Writing" count={blogPosts.length} viewAllHref="/writing">
+          <CardGrid>
+            {latestPosts.map((post) => (
+              <Card
                 key={post.id}
                 href={`/writing/${post.slug}`}
-                className="block p-lg border border-line rounded-lg hover:border-blue-600 transition-all duration-normal bg-surface hover:bg-surface-hover"
-              >
-                <h3 className="text-lg font-bold text-primary mb-sm">
-                  {post.title}
-                </h3>
-                <p className="text-xs text-secondary mb-md">{post.date}</p>
-                <p className="text-sm text-secondary leading-normal">
-                  {post.excerpt}
-                </p>
-              </a>
+                title={post.title}
+                meta={formatDate(post.date)}
+                description={post.excerpt}
+              />
             ))}
-          </div>
-        </div>
-        <aside className="hidden md:flex absolute right-0 top-1/4 -translate-y-1/2 flex-col gap-2xl items-center justify-center pointer-events-auto z-40">
-          <div
-            className="flex gap-2xl items-center justify-center origin-center"
-            style={{ transform: "rotate(90deg)" }}
-          >
-            {socialLinks.map((link, index) => (
-              <a
-                key={index}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.name}
-                className="no-underline text-secondary text-sm font-medium px-2 py-1 rounded transition-all duration-normal hover:text-primary whitespace-nowrap"
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-        </aside>
+          </CardGrid>
+        </Section>
 
-        <aside className="md:hidden fixed bottom-0 left-0 right-0 flex flex-row gap-md items-center justify-center py-lg px-md z-40 border-t border-line">
-          <div className="flex gap-lg items-center justify-center">
-            {socialLinks.map((link, index) => (
-              <a
-                key={index}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.name}
-                className="inline-flex items-center no-underline text-sm font-medium px-2 py-1.5 rounded transition-all duration-normal hover:text-blue-100"
-              >
-                {link.name}
-              </a>
+        <Section
+          title="Projects"
+          count={projects.length}
+          viewAllHref="/projects"
+        >
+          <CardGrid>
+            {featuredProjects.map((project) => (
+              <Card
+                key={project.title}
+                href={project.path ?? project.url}
+                external={!project.path}
+                title={project.title}
+                meta={`${project.year} · ${project.tech}`}
+                description={project.description}
+              />
             ))}
-          </div>
-        </aside>
+          </CardGrid>
+        </Section>
+
+        {latestTalks.length > 0 && (
+          <Section title="Speaking" count={talks.length} viewAllHref="/speaking">
+            <CardGrid>
+              {latestTalks.map((talk) => (
+                <Card
+                  key={talk.title + talk.date}
+                  href="/speaking"
+                  title={talk.title}
+                  meta={`${talk.event} · ${formatDate(talk.date)}`}
+                  description={talk.description}
+                />
+              ))}
+            </CardGrid>
+          </Section>
+        )}
+
+        <Section title="Music">
+          <NowPlaying />
+        </Section>
       </div>
 
-      <div className="w-full relative">
+      <div className="w-full relative mt-2xl md:mt-3xl">
         <div
           className="absolute inset-0 h-32 pointer-events-none"
           style={{
