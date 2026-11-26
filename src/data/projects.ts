@@ -140,13 +140,22 @@ export const projects: Project[] = [
   },
   // Client Projects
   {
+    title: "Doni Art",
+    year: "2026",
+    tech: "Next.js, Prisma, MongoDB, Stripe, Cloudinary, next-intl",
+    description:
+      "A bilingual online shop for printmaker Doni Boyadzhieva, selling prints and linocuts. Stripe checkout, Cloudinary-hosted imagery and an admin area for managing the catalogue.",
+    tags: ["client"],
+    url: "https://www.doniart.com",
+  },
+  {
     title: "Artist Online Shop",
     year: "2025",
     tech: "Next.js, Prisma, Stripe",
     description:
       "An e-commerce platform for artists to sell their work online with integrated payment processing.",
     tags: ["client"],
-    url: "https://villy-shop.vercel.app",
+    url: "https://violettaboyadzhieva.com/",
   },
   {
     title: "Brightvision",
