@@ -140,6 +140,15 @@ export const projects: Project[] = [
   },
   // Client Projects
   {
+    title: "#unfairgütet",
+    year: "2025",
+    tech: "Next.js, Sanity, Tailwind CSS, Framer Motion",
+    description:
+      "A pay-grade checker for ver.di, the German public services union. A multi-step questionnaire works out an employee's correct classification under the TVöD-S collective agreement, compares it with what they are actually on, and estimates any back pay owed.",
+    tags: ["client"],
+    url: "https://eingruppierungscheck-verdi.de",
+  },
+  {
     title: "Doni Art",
     year: "2026",
     tech: "Next.js, Prisma, MongoDB, Stripe, Cloudinary, next-intl",
